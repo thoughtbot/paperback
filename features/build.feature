@@ -150,6 +150,44 @@ Feature: Build
       | build/a-nice-adventure/a-nice-adventure.epub        |
       | build/a-nice-adventure/a-nice-adventure.pdf         |
 
+  Scenario: Website Markdown
+    When I successfully run `paperback build --format=website-markdown --package=book`
+    And I successfully run `unzip build/a-nice-adventure/a-nice-adventure.md.zip -d markdown`
+    Then the file "markdown/index.md" should contain:
+      """
+      ---
+      title: Book
+      ---
+
+      # Book
+
+      ## Contents
+
+      - [Introduction](introduction.md)
+      - [Chapter One](chapter-one.md)
+        - [Subheading](subheading.md)
+      - [Chapter Two](chapter-two.md)
+      """
+    And the file "markdown/chapter-one.md" should contain:
+      """
+      ---
+      book: Book
+      title: Chapter One
+      ---
+
+      # Chapter One
+
+      ------------------------------------------------------------------------
+
+      Previous: [Introduction](introduction.md) · Next: [Subheading](subheading.md)
+      """
+    And the file "markdown/subheading.md" should contain:
+      """
+      ``` coffee
+      # foo.coffee
+      ```
+      """
+
   Scenario: Successive runs
     When I successfully run `paperback build`
     And I successfully run `cp -r build/ public/`
