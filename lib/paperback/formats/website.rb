@@ -15,7 +15,7 @@ module Paperback
 
       def args
         [
-          "-t chunkedhtml",
+          "--to=#{writer_path}",
           "--template=#{website_template_path}",
           "--chunk-template=%i.html",
           "--split-level=2",
@@ -23,6 +23,10 @@ module Paperback
           "--toc-depth=2",
           "--toc"
         ]
+      end
+
+      def writer_path
+        File.expand_path "../../templates/website.lua", __FILE__
       end
 
       def website_template_path
