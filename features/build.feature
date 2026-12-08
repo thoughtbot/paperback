@@ -150,6 +150,18 @@ Feature: Build
       | build/a-nice-adventure/a-nice-adventure.epub        |
       | build/a-nice-adventure/a-nice-adventure.pdf         |
 
+  Scenario: Website
+    When I successfully run `paperback build --format=website --package=book`
+    And I successfully run `unzip build/a-nice-adventure/a-nice-adventure.html.zip -d website`
+    Then the file "website/chapter-one.html" should contain:
+      """
+      <h1 data-number="2" id="chapter-one">Chapter One</h1>
+      """
+    And the file "website/subheading.html" should contain:
+      """
+      <h1 data-number="2.1" id="subheading">Subheading</h1>
+      """
+
   Scenario: Website Markdown
     When I successfully run `paperback build --format=website-markdown --package=book`
     And I successfully run `unzip build/a-nice-adventure/a-nice-adventure.md.zip -d markdown`
