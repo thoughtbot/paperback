@@ -40,6 +40,15 @@ including fonts.
         $ podman run --volume $PWD:/src localhost/paperback build
         $ podman run --volume $PWD:/src localhost/paperback build --format pdf --package book
 
+1. Build the website formats for publishing on thoughtbot.com.
+
+        $ podman run --volume $PWD:/src localhost/paperback build --format website --package book
+        $ podman run --volume $PWD:/src localhost/paperback build --format website-markdown --package book
+
+    `website` produces one HTML page per chapter. `website-markdown` produces
+    the same chapters as Markdown files, plus an `index.md` listing them, for
+    serving to agents and other tools that read Markdown.
+
 ## Formatting
 
 ### HTML
